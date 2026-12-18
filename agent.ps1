@@ -33,3 +33,4 @@ $putBody = @{ message = "capture"; content = $b64 } | ConvertTo-Json -Compress
 Invoke-RestMethod -Uri $putUri -Method Put -Headers $headers `
     -Body $putBody -ContentType "application/json" -TimeoutSec 60 | Out-Null
 
+
