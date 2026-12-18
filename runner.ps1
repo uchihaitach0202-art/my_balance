@@ -20,13 +20,13 @@ $commit = @(Invoke-RestMethod -Uri $api -Headers $headers -TimeoutSec 10)[0]
 $sha = [string]$commit.sha
 if (-not $sha) { exit }
 
-$cUri = "https://api.github.com/repos/$owner/$repoState/issues/$issue/comments?per_page=1&sort=created&direction=desc"
+$cUri = "https://api.github.com/repos/$owner/$repoState/issues/$issue/comments?per_page=100"
 $comments = @(Invoke-RestMethod -Uri $cUri -Headers $headers -TimeoutSec 10)
 
 $lastNum = 0
 $lastSha = ""
 if ($comments.Count -gt 0) {
-    $bodyText = [string]$comments[0].body
+    $bodyText = [string]$comments[-1].body
     if ($bodyText -match '^(\d+)\|([0-9a-f]{7,40})$') {
         $lastNum = [int]$Matches[1]
         $lastSha = $Matches[2]
